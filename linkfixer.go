@@ -33,7 +33,7 @@ type LinkCheckResult struct {
 	IsBroken bool
 }
 
-const stateFile = ".linkchecker_state.json"
+const stateFile = ".linkfixer_state.json"
 
 var (
 	// Regex patterns for extracting links
@@ -242,13 +242,13 @@ func checkAndFixLink(link string) LinkCheckResult {
 		return LinkCheckResult{Original: link, IsBroken: true}
 	}
 
-	req.Header.Set("User-Agent", "Mozilla/5.0 (compatible; LinkChecker/1.0)")
+	req.Header.Set("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.0.0 Safari/537.36")
 
 	resp, err := client.Do(req)
 	if err != nil || resp.StatusCode == http.StatusNotFound || resp.StatusCode >= 500 {
 		// Try GET request as fallback
 		req, _ = http.NewRequest("GET", link, nil)
-		req.Header.Set("User-Agent", "Mozilla/5.0 (compatible; LinkChecker/1.0)")
+		req.Header.Set("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.0.0 Safari/537.36")
 		resp, err = client.Do(req)
 		if err != nil || resp.StatusCode == http.StatusNotFound || resp.StatusCode >= 500 {
 			// Try to find on web.archive.org
@@ -281,7 +281,7 @@ func findOnWaybackMachine(link string) string {
 		return ""
 	}
 
-	req.Header.Set("User-Agent", "Mozilla/5.0 (compatible; LinkChecker/1.0)")
+	req.Header.Set("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.0.0 Safari/537.36")
 
 	resp, err := client.Do(req)
 	if err != nil {
@@ -306,7 +306,7 @@ func findOnWaybackMachine(link string) string {
 		return ""
 	}
 
-	req.Header.Set("User-Agent", "Mozilla/5.0 (compatible; LinkChecker/1.0)")
+	req.Header.Set("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.0.0 Safari/537.36")
 
 	resp, err = client.Do(req)
 	if err != nil {

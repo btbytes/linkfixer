@@ -14,19 +14,19 @@ A Go tool that recursively scans markdown and HTML files, checks for broken link
 ## Usage
 
 ```bash
-go run linkchecker.go <directory>
+go run linkfixer.go <directory>
 ```
 
 Or build and run:
 
 ```bash
-go build -o linkchecker linkchecker.go
-./linkchecker <directory>
+go build -o linkfixer linkfixer.go
+./linkfixer <directory>
 ```
 
 ## State File
 
-The tool maintains a `.linkchecker_state.json` file that tracks:
+The tool maintains a `.linkfixer_state.json` file that tracks:
 - File hashes to detect changes
 - Last run timestamp
 - Original → fixed link mappings
