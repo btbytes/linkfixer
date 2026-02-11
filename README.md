@@ -1,4 +1,4 @@
-# Link Checker
+# Link Fixer
 
 A Go tool that recursively scans markdown and HTML files, checks for broken links (404s), and automatically replaces them with archived versions from the Wayback Machine.
 
